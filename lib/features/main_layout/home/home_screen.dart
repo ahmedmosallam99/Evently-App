@@ -60,7 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                     Spacer(),
-                    Icon(Icons.light_mode_outlined,color: ColorsManager.offWhite,),
+                    Icon(Icons.light_mode_outlined,color: ColorsManager.white,),
                     SizedBox(width: 4.w),
                     Card(
                       child: Padding(

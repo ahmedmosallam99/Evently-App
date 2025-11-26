@@ -1,15 +1,19 @@
 import 'package:evently_app/core/resources/assets_manager.dart';
 import 'package:evently_app/core/resources/colors_manager.dart';
 import 'package:evently_app/core/widgets/custom_elevated_button.dart';
+import 'package:evently_app/features/main_layout/profile/drop_down_menu_item.dart';
+import 'package:evently_app/provider/config_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    var configProvider = Provider.of<ConfigProvider>(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -74,98 +78,51 @@ class ProfileScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: 24.h),
-              Text("Language", style: Theme.of(context).textTheme.labelLarge),
+              DropDownMenuItem(
+                onChange: (_){},
+                label: 'Language',
+                menuItem: ["English", "Arabic"],
+                selectedItem: "English",
+              ),
               SizedBox(height: 16.h),
-              Container(
-                padding: EdgeInsets.all(8),
-                width: double.infinity,
-
-                decoration: BoxDecoration(
-                  color: Colors.transparent,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: ColorsManager.purple, width: 1),
+              DropDownMenuItem(
+                onChange: (newTheme) {
+                  configProvider.changeAppTheme(
+                    newTheme == "Light" ? ThemeMode.light : ThemeMode.dark,
+                  );
+                },
+                label: 'Theme',
+                menuItem: ["Light", "Dark"],
+                selectedItem: configProvider.currentTheme == ThemeMode.light
+                    ? "Light"
+                    : "Dark",
+              ),
+              SizedBox(height: 210.h),
+              ElevatedButton(
+                onPressed: () {},
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: ColorsManager.red,
+                  minimumSize: Size(double.infinity, 50.h),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
                 ),
                 child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
                   children: [
+                    Icon(Icons.logout, color: ColorsManager.white),
+                    SizedBox(width: 8.w),
                     Text(
-                      "English",
+                      "Logout",
                       style: GoogleFonts.inter(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: ColorsManager.purple,
+                        fontWeight: FontWeight.w400,
+                        fontSize: 20.sp,
+                        color: ColorsManager.white,
                       ),
-                    ),
-                    Spacer(),
-                    DropdownButton<String>(
-                      dropdownColor: ColorsManager.purple,
-                      iconEnabledColor: ColorsManager.purple,
-                      style: TextStyle(color: ColorsManager.white,fontSize: 20,),
-                      items: <String>["English", "Arabic"].map((String value) {
-                        return DropdownMenuItem<String>(
-                          value: value,
-                          child: Text(value),
-                        );
-                      }).toList(),
-                      onChanged: (_) {},
                     ),
                   ],
                 ),
               ),
-              SizedBox(height: 16.h),
-              Text("Theme", style: Theme.of(context).textTheme.labelLarge),
-              SizedBox(height: 16.h),
-              Container(
-                padding: EdgeInsets.all(8),
-                width: double.infinity,
-
-                decoration: BoxDecoration(
-                  color: Colors.transparent,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: ColorsManager.purple, width: 1),
-                ),
-                child: Row(
-                  children: [
-                    Text(
-                      "Light",
-                      style: GoogleFonts.inter(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: ColorsManager.purple,
-                      ),
-                    ),
-                    Spacer(),
-                    DropdownButton<String>(
-                      dropdownColor: ColorsManager.purple,
-                      iconEnabledColor: ColorsManager.purple,
-                      style: TextStyle(color: ColorsManager.white,fontSize: 20,),
-                      items: <String>["Light", "Dark"].map((String value) {
-                        return DropdownMenuItem<String>(
-                          value: value,
-                          child: Text(value),
-                        );
-                      }).toList(),
-                      onChanged: (_) {},
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 215.h),
-              ElevatedButton(onPressed: (){},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: ColorsManager.red,
-                minimumSize: Size(double.infinity, 50.h),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12.r)
-                )
-              ),    
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Icon(Icons.logout,color: ColorsManager.white,),
-                      SizedBox(width: 8.w,),
-                      Text("Logout",style: GoogleFonts.inter(fontWeight: FontWeight.w400,fontSize: 20.sp,color: ColorsManager.white),)
-                    ],
-                  ))
             ],
           ),
         ),
